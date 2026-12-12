@@ -186,8 +186,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="hero"><div class="wrap">
   <div>
     <h1>KUIH SEMANG</h1>
-    <p class="tag">Kuih tradisional, dibuat segar untuk anda.</p>
-    <p class="sub">Lembut, manis secukup rasa dan disediakan segar mengikut tempahan. Pilih warna kegemaran anda, kami uruskan selebihnya.</p>
+    <p class="tag">Di buat oleh warisan Siti Zainun binti Shaikh Mahmud, Kuih tradisional, dibuat segar untuk  anda.</p>
+    <p class="sub">Lembut, manis secukup rasa dan disediakan secara segar  mengikut tempahan. Pilih warna kegemaran anda, kami uruskan selebihnya.</p>
     <div class="cta">
       <a class="btn" href="#tempah">Tempah Sekarang</a>
       <a class="btn ghost" href="#produk">Lihat Produk</a>
@@ -219,7 +219,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h3>Kuih Semang Nisan</h3>
         <div class="price"><b>RM6.00</b><span>/ bekas</span></div>
         <dl>
-          <dt>Kuantiti</dt><dd>6 biji setiap bekas</dd>
+          <dt>Kuantiti</dt><dd>5 biji setiap bekas</dd>
           <dt>Variasi</dt><dd>Satu pilihan sahaja</dd>
           <dt>Ramuan</dt><dd>Tepung Gandum, gula, Santan, Nisan dan pewarna makanan yang dibenarkan.</dd>
         </dl>
@@ -230,7 +230,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <section id="tempah"><div class="wrap">
-  <div class="head"><h2>Borang tempahan</h2><p>Isi maklumat di bawah.Hubungi kami untuk pengesahan dan maklumat lanjut.</p><p><a href="https://wa.me/60139770011" target="_blank" style="display: inline-block; margin-top: 20px;"><i class="fab fa-whatsapp"></i>Hubungi Hj.lan untuk malumat lanjut</a></p></div>
+ <div class="head"><h2>Borang tempahan</h2><p>Isi maklumat di bawah.Hubungi kami untuk pengesahan dan maklumat lanjut.</p><p><a href="https://wa.me/60139770011" target="_blank" style="display: inline-block; margin-top: 20px;"><i class="fab fa-whatsapp"></i>Hubungi Hj.lan untuk malumat lanjut</a></p></div>
+  <div class="formbox" id="formbox">
   <div class="formbox" id="formbox">
     <form id="f" novalidate autocomplete="on">
       <div class="row">
@@ -240,7 +241,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div><label for="date">Tarikh tempahan <small>(tarikh diperlukan)</small></label><input id="date" name="date" type="date" required style="max-width:280px"><div class="msg">Pilih tarikh hari ini atau selepasnya.</div></div>
       <div id="itemsBox">
         <div class="grp"><h4>Kuih Semang Gula</h4><p>RM5.00 sebekas, 6 biji sebekas. Pilih satu warna atau campuran dua warna.</p><div class="opts" id="optsGula"></div></div>
-        <div class="grp"><h4>Kuih Semang Nisan</h4><p>RM6.00 sebekas, 6 biji sebekas.</p><div class="opts" id="optsNisan"></div></div>
+        <div class="grp"><h4>Kuih Semang Nisan</h4><p>RM6.00 sebekas, 5 biji sebekas.</p><div class="opts" id="optsNisan"></div></div>
         <div class="msg" id="itemMsg">Pilih sekurang-kurangnya 1 bekas.</div>
       </div>
       <div><div class="lab">Kaedah terima</div>
@@ -270,17 +271,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </main>
 
 <footer><div class="wrap"><span>&copy; <span id="current-year"></span>Kuih Semang</span><span><a href="https://wa.me/601169387861" target="_blank" style="display: inline-block; margin-top: 20px;"><i class="fab fa-whatsapp"></i> 'click' untuk sokongan teknikal sistem</a></span></div></footer>
-
-
 <div class="lb" id="lb" role="dialog" aria-label="Paparan gambar"><button class="x" aria-label="Tutup">&times;</button><button class="p" aria-label="Sebelumnya">&#8249;</button><img alt=""><button class="n" aria-label="Seterusnya">&#8250;</button></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 /* ===== TETAPAN: ubah di sini ===== */
-const API_URL = 'https://script.google.com/macros/s/AKfycbwvjWaRXWmMtr2par6-J5AL6a6hycUbl5yQ1O7CWOzZz4QYjJUWlclMj1kBe2h-62G0/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwmLAlqWzlN4oteB3LHUKHgLVoodAV74RhCv44rQ2LtNeqoGGFj52GF4mPyVZjQwZUn/exec';
 const IMAGES = {
   // Tambah seberapa banyak gambar yang anda mahu. Letak fail dalam folder images/
-  'Kuih Semang Gula': ['merah.jpg','merah1.jpg','merah hijau.jpg','merah hijau1.jpg'],
+   'Kuih Semang Gula': ['merah.jpg','merah1.jpg','merah hijau.jpg','merah hijau1.jpg'],
   'Kuih Semang Nisan': ['nisan.jpg','nisan1.jpg']
 };
 /* ================================== contoh= 'Kuih Semang Gula': ['merah.jpg','merah hijau.jpg','images/biasa-3.jpg','images/biasa-4.jpg'],*/
@@ -327,11 +326,11 @@ const OPTS=[
  {n:'Hijau + Kuning',p:[['Hijau',3],['Kuning',3]],price:5},
  {n:'Nisan sahaja',p:[],price:6,nisan:true}
 ];
-const BIJI=6;
+OPTS.forEach(o=>o.b=o.nisan?5:6);   // Gula 6 biji sebekas, Nisan 5 biji sebekas
 const qtys=OPTS.map(()=>0);
 const totalBoxes=()=>qtys.reduce((a,b)=>a+b,0);
 const grandTotal=()=>qtys.reduce((a,q,i)=>a+q*OPTS[i].price,0);
-const card=(o,i)=>`<div class="opt" id="o${i}"><div class="dots2">${o.p.map(x=>`<i style="background:${hex(x[0])}"></i>`).join('')}</div><b>${o.n}</b><span class="pc">${o.p.length?o.p.map(x=>`${x[1]} biji ${x[0]}`).join(' + '):`${BIJI} biji Nisan`}</span><div class="ft"><small>${BIJI} biji / bekas &middot; RM${o.price.toFixed(2)}</small><div class="step"><button type="button" data-o="${i}" data-d="-1" aria-label="Kurang ${o.n}">&minus;</button><input class="qin" id="on${i}" data-i="${i}" type="text" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" aria-label="Bilangan bekas ${o.n}"><button type="button" data-o="${i}" data-d="1" aria-label="Tambah ${o.n}">+</button></div></div></div>`;
+const card=(o,i)=>`<div class="opt" id="o${i}"><div class="dots2">${o.p.map(x=>`<i style="background:${hex(x[0])}"></i>`).join('')}</div><b>${o.n}</b><span class="pc">${o.p.length?o.p.map(x=>`${x[1]} biji ${x[0]}`).join(' + '):`${o.b} biji Nisan`}</span><div class="ft"><small>${o.b} biji / bekas &middot; RM${o.price.toFixed(2)}</small><div class="step"><button type="button" data-o="${i}" data-d="-1" aria-label="Kurang ${o.n}">&minus;</button><input class="qin" id="on${i}" data-i="${i}" type="text" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" aria-label="Bilangan bekas ${o.n}"><button type="button" data-o="${i}" data-d="1" aria-label="Tambah ${o.n}">+</button></div></div></div>`;
 $('#optsGula').innerHTML=OPTS.slice(0,6).map((o,i)=>card(o,i)).join('');
 $('#optsNisan').innerHTML=card(OPTS[6],6);
 $('#itemsBox').addEventListener('click',e=>{
@@ -353,7 +352,7 @@ function render(){
   OPTS.forEach((o,i)=>{ const inp=$('#on'+i); if(document.activeElement!==inp) inp.value=qtys[i]; $('#o'+i).classList.toggle('on',qtys[i]>0); });
   const t=totalBoxes();
   $('#sLines').innerHTML=(t?OPTS.map((o,i)=>qtys[i]?`<div class="l"><span>${i<6?'Gula: ':''}${o.n} &times; ${qtys[i]}</span><span>RM${(qtys[i]*o.price).toFixed(2)}</span></div>`:'').join('')
-    +`<div class="l"><span>Jumlah</span><span>${t} bekas (${t*BIJI} biji)</span></div>`:'<div class="l"><span>Belum ada pilihan</span><span>-</span></div>');
+    +`<div class="l"><span>Jumlah</span><span>${t} bekas (${qtys.reduce((a,q,i)=>a+q*OPTS[i].b,0)} biji)</span></div>`:'<div class="l"><span>Belum ada pilihan</span><span>-</span></div>');
   $('#sNote').textContent=method==='COD'?'Cas penghantaran tidak termasuk dan ditanggung sendiri oleh pembeli.':'Bayaran diatur bersama kami selepas tempahan disahkan.';
   const tot='RM'+grandTotal().toFixed(2); $('#sT').textContent=tot; $('#sT2').textContent=tot;
 }
@@ -428,7 +427,7 @@ const fmtDate=d=>d.split('-').reverse().join('/');
 function buildReceipt(order,d){
   return {id:d.id,total:Number(d.total),name:order.name.trim(),phone:order.phone,date:order.date,address:order.address.trim(),method:order.method,
     lines:OPTS.map((o,i)=>qtys[i]?{name:i<6?'Kuih Semang Gula':'Kuih Semang Nisan',
-      detail:i<6?`${o.n} (${o.p.map(x=>x[1]+' biji '+x[0]).join(' + ')})`:`${BIJI} biji sebekas`,qty:qtys[i],amt:qtys[i]*o.price}:null).filter(Boolean)};
+      detail:i<6?`${o.n} (${o.p.map(x=>x[1]+' biji '+x[0]).join(' + ')})`:`${o.b} biji sebekas`,qty:qtys[i],amt:qtys[i]*o.price}:null).filter(Boolean)};
 }
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function showReceipt(r){
@@ -510,3 +509,4 @@ $('#again').onclick=()=>{ f.reset(); qtys.fill(0); orderRef=newRef(); lastReceip
 </script>
 </body>
 </html>
+
