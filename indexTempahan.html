@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuih Semang | Kuih tradisional, dibuat segar</title>
+<meta name="description" content="Tempah Kuih Semang Gula dan Kuih Semang Nisan. Gula RM5.00, Nisan RM6.00 sebekas, dibuat segar mengikut tempahan.">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F7F2E8;--brown:#3B2A20;--beige:#E8DCC8;--green:#6B7F5E;--green-d:#566849;--white:#fff;--muted:#7A6A5D;--line:#DDD0BA;--err:#A33A2B}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--cream);color:var(--brown);font:16px/1.65 'Instrument Sans',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;line-height:1.15;letter-spacing:-.01em}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(247,242,232,.96);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:600;text-decoration:none;letter-spacing:.02em}
+.nav nav{display:flex;gap:28px;font-size:.95rem}
+.nav nav a{text-decoration:none;color:var(--muted)}
+.nav nav a:hover{color:var(--brown)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:4px;border:1px solid var(--green);background:var(--green);color:#fff;font:600 1rem 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--green-d)}
+.btn.ghost{background:transparent;color:var(--brown);border-color:var(--brown)}
+.btn.ghost:hover{background:var(--brown);color:var(--cream)}
+.btn:disabled{opacity:.6;cursor:wait}
+/* hero */
+.hero{padding:64px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(3rem,7vw,5.6rem);letter-spacing:.01em}
+.hero p.tag{font-family:'Fraunces',serif;font-size:1.35rem;color:var(--green-d);margin:18px 0 12px}
+.hero p.sub{max-width:44ch;color:var(--muted)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-img{aspect-ratio:4/5;border-radius:200px 200px 6px 6px;overflow:hidden;background:var(--beige)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+/* placeholder bila gambar tiada */
+.ph{display:grid;place-items:center;width:100%;height:100%;background:var(--beige);color:var(--muted);font-size:.85rem;text-align:center;padding:12px}
+/* sections */
+section{padding:80px 0}
+.head{max-width:560px;margin-bottom:40px}
+.head h2{font-size:clamp(2rem,4vw,2.8rem)}
+.head p{color:var(--muted);margin-top:10px}
+.band{background:var(--beige)}
+/* products */
+.products{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.gallery{overflow:hidden;background:var(--beige);position:relative}
+.track{display:flex;gap:6px;width:max-content;animation:slide 40s linear infinite}
+.gallery:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.track button{all:unset;cursor:zoom-in;width:240px;height:240px;flex:none}
+.track img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:28px;display:flex;flex-direction:column;gap:16px;flex:1}
+.card h3{font-size:1.7rem}
+.price{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.price b{font:600 1.6rem 'Fraunces',serif}
+.price span{color:var(--muted)}
+.card dl{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;font-size:.95rem}
+.card dt{color:var(--muted)}
+.card dd{margin:0}
+.dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dot{display:inline-flex;align-items:center;gap:6px}
+.dot i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.card .btn{margin-top:auto}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(30,20,14,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.lb.on{display:flex}
+.lb img{max-height:86vh;max-width:100%;border-radius:4px}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.5rem;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .p{left:12px}.lb .n{right:12px}
+/* form */
+.formbox{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:40px;display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:start}
+form{display:grid;gap:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label,.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
+label small,.lab small{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--line);border-radius:4px;background:var(--cream);color:var(--brown);font:inherit}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);border-color:var(--green);background:#fff}
+.invalid{border-color:var(--err)!important}
+.msg{color:var(--err);font-size:.85rem;margin-top:4px;display:none}
+.show{display:block}
+.mix{display:grid;gap:10px;background:var(--cream);border:1px solid var(--line);border-radius:4px;padding:14px}
+.mix .r{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:4px;font-size:1.2rem;cursor:pointer;color:var(--brown)}
+.step button:hover{border-color:var(--green)}
+.qin{width:68px!important;min-height:44px;padding:0 4px;text-align:center;font-weight:600}
+.step output{min-width:24px;text-align:center;font-weight:600}
+.mixnote{font-size:.9rem;color:var(--muted)}
+.mixnote.ok{color:var(--green-d)}
+.bx{background:var(--cream);border:1px solid var(--line);border-radius:4px;padding:14px;margin-bottom:10px}
+.bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.rm{all:unset;cursor:pointer;color:var(--err);font-size:.88rem;padding:8px;text-decoration:underline}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:4px;font:inherit;cursor:pointer;color:var(--brown)}
+.chip i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.chip.on{border-color:var(--green);background:#EEF2E9;font-weight:600;box-shadow:inset 0 0 0 1px var(--green)}
+.bx .mixnote{margin-top:10px}
+#sV{white-space:pre-line}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
+.segb{min-height:48px;border:0;background:#fff;color:var(--brown);font:600 .95rem 'Instrument Sans',sans-serif;cursor:pointer}
+.segb+.segb{border-left:1px solid var(--line)}
+.segb.on{background:var(--green);color:#fff}
+#addrNote{margin-top:6px}#addrNote a{color:#1a56c4}
+textarea[readonly]{background:var(--beige);color:var(--brown)}
+.grp{margin-bottom:6px}
+.grp h4{font:600 1.05rem 'Fraunces',serif;margin:0 0 4px}
+.grp p{color:var(--muted);font-size:.88rem;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.opt{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,background .2s}
+.opt.on{border-color:var(--green);background:#EEF2E9}
+.opt .dots2{display:flex;gap:6px;min-height:22px}
+.opt .dots2 i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.opt b{font-size:1rem;line-height:1.3}
+.opt .pc{font-size:.88rem;color:var(--muted)}
+.opt .ft{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.opt .ft small{color:var(--muted);font-size:.8rem}
+.phone{display:flex;align-items:stretch}
+.phone span{display:flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-right:0;border-radius:4px 0 0 4px;background:var(--beige);font-weight:600;min-height:48px}
+.phone input{border-radius:0 4px 4px 0}
+.inl{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
+.inl b{font:600 1.5rem 'Fraunces',serif}
+.cb{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--cream);border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin-bottom:10px;flex-wrap:wrap}
+.cb.on{border-color:var(--green);background:#EEF2E9}
+.cb .nm{display:flex;flex-direction:column;gap:2px}
+.cb .sw{display:flex;gap:6px;align-items:center}
+.cb .sw i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.cb small{color:var(--muted)}
+.sum{background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:24px;position:sticky;top:88px}
+.sum h3{font-size:1.25rem;margin-bottom:14px}
+.sum .l{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.sum .l span:first-child{color:var(--muted)}
+.sum .l span:last-child{text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.total b{font:600 1.9rem 'Fraunces',serif}
+.sum p{font-size:.85rem;color:var(--muted);margin-top:12px}
+.hp{position:absolute;left:-9999px}
+/* success */
+.done{display:none;text-align:center;padding:48px 20px;max-width:520px;margin:auto}
+.done.on{display:block}
+.done h3{font-size:2rem;margin-bottom:10px}
+.done .id{display:inline-block;margin:18px 0;padding:10px 20px;border:1px dashed var(--green);border-radius:4px;font:600 1.2rem 'Instrument Sans';letter-spacing:.05em;color:var(--green-d)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--brown);color:#fff;padding:14px 22px;border-radius:4px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;font-size:.95rem}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:var(--err)}
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){
+ .hero .wrap,.products,.formbox{grid-template-columns:1fr}
+ .hero{padding:36px 0 56px}.hero-img{max-width:420px;aspect-ratio:1/1;border-radius:140px 140px 6px 6px}
+ .formbox{padding:24px 18px;gap:28px}.sum{position:static}
+ section{padding:56px 0}.nav nav{gap:18px}
+}
+@media(max-width:560px){.opts{grid-template-columns:1fr}.row{grid-template-columns:1fr}.nav nav a:first-child{display:none}.cta .btn{flex:1}.track button{width:200px;height:200px}.card .body{padding:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none;overflow-x:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#atas">Kuih Semang</a>
+  <nav><a href="#produk">Produk</a><a href="#tempah">Tempah</a></nav>
+</div></header>
+
+<main id="atas">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>KUIH SEMANG</h1>
+    <p class="tag">Kuih tradisional, dibuat segar untuk meja anda.</p>
+    <p class="sub">Lembut, manis secukup rasa dan disediakan mengikut tempahan. Pilih warna kegemaran anda, kami uruskan selebihnya.</p>
+    <div class="cta">
+      <a class="btn" href="#tempah">Tempah Sekarang</a>
+      <a class="btn ghost" href="#produk">Lihat Produk</a>
+    </div>
+  </div>
+  <div class="hero-img"><img src="images/hero.jpg" alt="Kuih Semang pelbagai warna dalam bekas" onerror="this.parentNode.innerHTML='<div class=ph>Letakkan gambar utama di images/hero.jpg</div>'"></div>
+</div></div>
+
+<section id="produk" class="band"><div class="wrap">
+  <div class="head"><h2>Produk kami</h2><p>Dua pilihan, dibuat segar mengikut tempahan.</p></div>
+  <div class="products">
+    <article class="card" id="card-biasa">
+      <div class="gallery" aria-label="Galeri Kuih Semang Gula"></div>
+      <div class="body">
+        <h3>Kuih Semang Gula</h3>
+        <div class="price"><b>RM5.00</b><span>/ bekas</span></div>
+        <dl>
+          <dt>Kuantiti</dt><dd>6 biji setiap bekas</dd>
+          <dt>Warna</dt><dd class="dots"><span class="dot"><i style="background:#E9A3B4"></i>Merah jambu</span><span class="dot"><i style="background:#8FB07A"></i>Hijau</span><span class="dot"><i style="background:#E8CB5B"></i>Kuning</span></dd>
+          <dt>Kombinasi</dt><dd>Satu warna (6 biji) atau campuran dua warna (3 + 3 biji). Boleh tempah banyak bekas dengan pilihan berlainan.</dd>
+          <dt>Ramuan</dt><dd>Tepung beras, santan, gula, pandan, garam dan pewarna makanan.</dd>
+        </dl>
+        <a class="btn" href="#tempah" data-pick="Kuih Semang Gula">Tempah produk ini</a>
+      </div>
+    </article>
+    <article class="card" id="card-nisan">
+      <div class="gallery" aria-label="Galeri Kuih Semang Nisan"></div>
+      <div class="body">
+        <h3>Kuih Semang Nisan</h3>
+        <div class="price"><b>RM6.00</b><span>/ bekas</span></div>
+        <dl>
+          <dt>Kuantiti</dt><dd>6 biji setiap bekas</dd>
+          <dt>Variasi</dt><dd>Satu pilihan sahaja</dd>
+          <dt>Ramuan</dt><dd>Tepung beras, santan, gula nisan, garam dan daun pandan.</dd>
+        </dl>
+        <a class="btn" href="#tempah" data-pick="Kuih Semang Nisan">Tempah produk ini</a>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="tempah"><div class="wrap">
+  <div class="head"><h2>Borang tempahan</h2><p>Isi maklumat di bawah. Kami akan menghubungi anda untuk pengesahan.</p></div>
+  <div class="formbox" id="formbox">
+    <form id="f" novalidate autocomplete="on">
+      <div class="row">
+        <div><label for="name">Nama penuh</label><input id="name" name="name" autocomplete="name" required><div class="msg">Sila isi nama penuh.</div></div>
+        <div><label for="phone">Nombor telefon</label><div class="phone"><span>+60</span><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="123456789" maxlength="12" required></div><div class="msg">Masukkan nombor telefon yang sah.</div></div>
+      </div>
+      <div><label for="date">Tarikh tempahan <small>(tarikh diperlukan)</small></label><input id="date" name="date" type="date" required style="max-width:280px"><div class="msg">Pilih tarikh hari ini atau selepasnya.</div></div>
+      <div id="itemsBox">
+        <div class="grp"><h4>Kuih Semang Gula</h4><p>RM5.00 sebekas, 6 biji sebekas. Pilih satu warna atau campuran dua warna.</p><div class="opts" id="optsGula"></div></div>
+        <div class="grp"><h4>Kuih Semang Nisan</h4><p>RM6.00 sebekas, 6 biji sebekas.</p><div class="opts" id="optsNisan"></div></div>
+        <div class="msg" id="itemMsg">Pilih sekurang-kurangnya 1 bekas.</div>
+      </div>
+      <div><div class="lab">Kaedah terima</div>
+        <div class="seg" role="group" aria-label="Kaedah terima"><button type="button" class="segb on" data-m="Self Pick Up" aria-pressed="true">Self Pick Up</button><button type="button" class="segb" data-m="COD" aria-pressed="false">COD</button></div></div>
+      <div><label for="address">Alamat</label><textarea id="address" name="address" autocomplete="street-address" required></textarea><div class="msg">Sila isi alamat.</div><div class="mixnote" id="addrNote"></div></div>
+      <div><label for="note">Catatan tambahan <small>(pilihan)</small></label><textarea id="note" name="note" placeholder="Contoh: masa penghantaran"></textarea></div>
+      <div class="inl"><span>Jumlah bayaran</span><b id="sT2">RM0.00</b></div>
+      <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" id="submit" type="submit">Hantar tempahan</button>
+    </form>
+    <aside class="sum" aria-live="polite">
+      <h3>Ringkasan</h3>
+      <div id="sLines"></div>
+      <div class="total"><span>Jumlah</span><b id="sT">RM0.00</b></div>
+      <p id="sNote">Bayaran diatur bersama kami selepas tempahan disahkan.</p>
+    </aside>
+  </div>
+  <div class="done" id="done">
+    <h3>Tempahan diterima</h3>
+    <p>Terima kasih. Resit akan dimuat turun. Jika tidak, tekan butang di bawah.</p>
+    <div class="id" id="doneId"></div>
+    <p id="doneTotal" style="margin-bottom:22px"></p>
+    <div class="cta" style="justify-content:center;margin-top:0"><button class="btn" id="dl" type="button">Muat turun resit</button><button class="btn ghost" id="again" type="button">Buat tempahan lain</button></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Kuih Semang</span><span>Dibuat segar mengikut tempahan</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Paparan gambar"><button class="x" aria-label="Tutup">&times;</button><button class="p" aria-label="Sebelumnya">&#8249;</button><img alt=""><button class="n" aria-label="Seterusnya">&#8250;</button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== TETAPAN: ubah di sini ===== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbwxno6MA8py2rNnD0Vx6k0-vZOE8S88Rvgia4VARufdmTPIrK-J6vsUqLbq7E0c_Z-c/exec';
+const IMAGES = {
+  // Tambah seberapa banyak gambar yang anda mahu. Letak fail dalam folder images/
+  'Kuih Semang Gula': ['images/biasa-1.jpg','images/biasa-2.jpg','images/biasa-3.jpg','images/biasa-4.jpg'],
+  'Kuih Semang Nisan': ['images/nisan-1.jpg','images/nisan-2.jpg','images/nisan-3.jpg','images/nisan-4.jpg']
+};
+/* ================================== */
+const $ = s => document.querySelector(s);
+const COLORS = [['Merah jambu','#E9A3B4'],['Hijau','#8FB07A'],['Kuning','#E8CB5B']];
+let lbList = [], lbIdx = 0;
+
+/* Galeri auto-gelongsor kanan ke kiri */
+function buildGallery(el, list){
+  const items = list.map((src,i)=>`<button type="button" data-i="${i}" aria-label="Besarkan gambar ${i+1}"><img src="${src}" alt="" loading="lazy" onerror="this.outerHTML='<div class=ph>Tambah ${src}</div>'"></button>`).join('');
+  const reps = Math.max(2, Math.ceil(8 / list.length) * 2);   // sentiasa genap supaya gelung lancar
+  el.innerHTML = `<div class="track">${items.repeat(reps)}</div>`;
+  el.querySelector('.track').style.animationDuration = Math.max(30, list.length * reps * 4) + 's';
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    lbList = list; lbIdx = +b.dataset.i; openLb();
+  });
+}
+buildGallery($('#card-biasa .gallery'), IMAGES['Kuih Semang Gula']);
+buildGallery($('#card-nisan .gallery'), IMAGES['Kuih Semang Nisan']);
+
+function openLb(){ const im=$('#lb img'); im.src=lbList[lbIdx]; im.onerror=()=>{im.removeAttribute('src')}; $('#lb').classList.add('on'); }
+function stepLb(d){ lbIdx=(lbIdx+d+lbList.length)%lbList.length; openLb(); }
+$('#lb .x').onclick=()=>$('#lb').classList.remove('on');
+$('#lb .p').onclick=()=>stepLb(-1); $('#lb .n').onclick=()=>stepLb(1);
+$('#lb').onclick=e=>{ if(e.target.id==='lb') e.currentTarget.classList.remove('on'); };
+document.addEventListener('keydown',e=>{ if(!$('#lb').classList.contains('on'))return;
+  if(e.key==='Escape')$('#lb').classList.remove('on'); if(e.key==='ArrowLeft')stepLb(-1); if(e.key==='ArrowRight')stepLb(1); });
+
+/* Borang */
+const f = $('#f');
+const SHOP_ADDR='292 Kampung Rhu Renggeh, 21600 Marang Terengganu', WA='https://wa.me/60139770011';
+let method='Self Pick Up', lastReceipt=null;
+$('#date').min = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+const hex=n=>COLORS.find(c=>c[0]===n)[1];
+// 0-5 = Kuih Semang Gula, 6 = Kuih Semang Nisan. Setiap pilihan = produk berasingan.
+const OPTS=[
+ {n:'Merah jambu sahaja',p:[['Merah jambu',6]],price:5},
+ {n:'Kuning sahaja',p:[['Kuning',6]],price:5},
+ {n:'Hijau sahaja',p:[['Hijau',6]],price:5},
+ {n:'Merah jambu + Kuning',p:[['Merah jambu',3],['Kuning',3]],price:5},
+ {n:'Merah jambu + Hijau',p:[['Merah jambu',3],['Hijau',3]],price:5},
+ {n:'Hijau + Kuning',p:[['Hijau',3],['Kuning',3]],price:5},
+ {n:'Nisan sahaja',p:[],price:6,nisan:true}
+];
+const BIJI=6;
+const qtys=OPTS.map(()=>0);
+const totalBoxes=()=>qtys.reduce((a,b)=>a+b,0);
+const grandTotal=()=>qtys.reduce((a,q,i)=>a+q*OPTS[i].price,0);
+const card=(o,i)=>`<div class="opt" id="o${i}"><div class="dots2">${o.p.map(x=>`<i style="background:${hex(x[0])}"></i>`).join('')}</div><b>${o.n}</b><span class="pc">${o.p.length?o.p.map(x=>`${x[1]} biji ${x[0]}`).join(' + '):`${BIJI} biji Nisan`}</span><div class="ft"><small>${BIJI} biji / bekas &middot; RM${o.price.toFixed(2)}</small><div class="step"><button type="button" data-o="${i}" data-d="-1" aria-label="Kurang ${o.n}">&minus;</button><input class="qin" id="on${i}" data-i="${i}" type="text" inputmode="numeric" pattern="[0-9]*" value="0" autocomplete="off" aria-label="Bilangan bekas ${o.n}"><button type="button" data-o="${i}" data-d="1" aria-label="Tambah ${o.n}">+</button></div></div></div>`;
+$('#optsGula').innerHTML=OPTS.slice(0,6).map((o,i)=>card(o,i)).join('');
+$('#optsNisan').innerHTML=card(OPTS[6],6);
+$('#itemsBox').addEventListener('click',e=>{
+  const b=e.target.closest('[data-o]'); if(!b) return;
+  const i=+b.dataset.o, d=+b.dataset.d;
+  if(d>0&&qtys[i]>=9999) return;
+  if(d<0&&qtys[i]<=0) return;
+  qtys[i]+=d; render();
+});
+// Boleh taip terus bilangan bekas (tiada had); butang + dan - masih ada
+$('#itemsBox').addEventListener('input',e=>{
+  const el=e.target; if(!el.classList||!el.classList.contains('qin')) return;
+  el.value=el.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,4);
+  qtys[+el.dataset.i]=parseInt(el.value,10)||0; render();
+});
+$('#itemsBox').addEventListener('focusin',e=>{ if(e.target.classList&&e.target.classList.contains('qin')) e.target.select(); });
+$('#itemsBox').addEventListener('focusout',e=>{ if(e.target.classList&&e.target.classList.contains('qin')) e.target.value=qtys[+e.target.dataset.i]; });
+function render(){
+  OPTS.forEach((o,i)=>{ const inp=$('#on'+i); if(document.activeElement!==inp) inp.value=qtys[i]; $('#o'+i).classList.toggle('on',qtys[i]>0); });
+  const t=totalBoxes();
+  $('#sLines').innerHTML=(t?OPTS.map((o,i)=>qtys[i]?`<div class="l"><span>${i<6?'Gula: ':''}${o.n} &times; ${qtys[i]}</span><span>RM${(qtys[i]*o.price).toFixed(2)}</span></div>`:'').join('')
+    +`<div class="l"><span>Jumlah</span><span>${t} bekas (${t*BIJI} biji)</span></div>`:'<div class="l"><span>Belum ada pilihan</span><span>-</span></div>');
+  $('#sNote').textContent=method==='COD'?'Cas penghantaran tidak termasuk dan ditanggung sendiri oleh pembeli.':'Bayaran diatur bersama kami selepas tempahan disahkan.';
+  const tot='RM'+grandTotal().toFixed(2); $('#sT').textContent=tot; $('#sT2').textContent=tot;
+}
+render();
+
+// Kaedah terima: Self Pick Up (alamat kedai dikunci) atau COD (alamat sendiri)
+function setMethod(m){
+  method=m;
+  document.querySelectorAll('.segb').forEach(b=>{ const on=b.dataset.m===m; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  const a=$('#address'), n=$('#addrNote');
+  a.classList.remove('invalid'); a.parentNode.querySelector('.msg').classList.remove('show');
+  if(m==='Self Pick Up'){ a.value=SHOP_ADDR; a.readOnly=true; n.textContent='Alamat kedai untuk ambil sendiri. Tidak perlu diubah.'; }
+  else{ if(a.value===SHOP_ADDR) a.value=''; a.readOnly=false;
+    n.innerHTML='Masukkan alamat penghantaran. Cas penghantaran ditanggung sendiri oleh pembeli. Hubungi <a href="'+WA+'" target="_blank" rel="noopener">Hj.lan</a> untuk maklumat COD.'; }
+  render();
+}
+document.querySelectorAll('.segb').forEach(b=>b.onclick=()=>setMethod(b.dataset.m));
+setMethod('Self Pick Up');
+
+// Telefon: pelanggan hanya taip selepas +60; elak pertindihan kod negara
+const digitsOnly=v=>{ let d=String(v).replace(/\D/g,'').replace(/^0+/,''); if(/^60/.test(d)&&d.length>=11) d=d.slice(2); return d.replace(/^0+/,''); };
+$('#phone').addEventListener('input',e=>{ const d=digitsOnly(e.target.value); if(e.target.value!==d) e.target.value=d; });
+
+function toast(t, err){ const el=$('#toast'); el.textContent=t; el.className='toast on'+(err?' err':''); clearTimeout(toast.t); toast.t=setTimeout(()=>el.className='toast',4500); }
+function flag(el, bad){ el.classList.toggle('invalid',bad); let w=el.parentNode; while(w && !w.querySelector(':scope > .msg')) w=w.parentNode; const m=w&&w.querySelector(':scope > .msg'); if(m) m.classList.toggle('show',bad); return bad; }
+
+function validate(){
+  let bad = false, first = null;
+  const chk = (el, cond) => { if(flag(el, !cond)){ bad = true; first = first || el; } };
+  chk($('#name'), $('#name').value.trim().length>=2);
+  chk($('#phone'), /^\d{8,10}$/.test(digitsOnly($('#phone').value)));
+  chk($('#date'), !!$('#date').value && $('#date').value >= $('#date').min);
+  chk($('#address'), $('#address').value.trim().length>=5);
+  const none=totalBoxes()<1; $('#itemMsg').classList.toggle('show',none); if(none){ bad=true; first=first||$('#itemsBox'); }
+  if(first) first.scrollIntoView({behavior:'smooth',block:'center'});
+  return !bad;
+}
+
+/* ---- Komunikasi dengan Apps Script ----
+   Pelayar kadangkala gagal membaca jawapan Apps Script walaupun tempahan sebenarnya sudah disimpan.
+   Jadi: jika jawapan tidak dapat dibaca, kami SEMAK status sebenar (rujukan unik), dan hantar semula
+   dengan rujukan yang sama (pelayan tidak akan mencipta tempahan pendua). */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const newRef=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
+async function post(body){
+  const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  return JSON.parse(await r.text());
+}
+function jsonp(params,timeout=8000){
+  return new Promise((res,rej)=>{
+    const cb='cb'+Math.random().toString(36).slice(2), sc=document.createElement('script');
+    const done=()=>{ clearTimeout(t); delete window[cb]; sc.remove(); };
+    const t=setTimeout(()=>{ done(); rej(new Error('timeout')); },timeout);
+    window[cb]=d=>{ done(); res(d); };
+    sc.onerror=()=>{ done(); rej(new Error('jsonp')); };
+    sc.src=API_URL+'?'+new URLSearchParams({...params,callback:cb});
+    document.head.appendChild(sc);
+  });
+}
+async function sendOrder(order){
+  for(let attempt=0; attempt<2; attempt++){
+    try{ return await post({action:'create',order}); }          // jawapan sebenar pelayan
+    catch(e){                                                   // jawapan tidak dapat dibaca: semak status sebenar
+      for(let k=0;k<3;k++){ await sleep(1500); try{ const v=await jsonp({action:'verify',ref:order.ref}); if(v&&v.ok) return v; }catch(_){} }
+    }
+  }
+  return {ok:false,unknown:true};
+}
+
+/* ---- Resit PDF (dijana dalam pelayar, boleh dimuat turun di telefon) ---- */
+const fmtDate=d=>d.split('-').reverse().join('/');
+function buildReceipt(order,d){
+  return {id:d.id,total:Number(d.total),name:order.name.trim(),phone:order.phone,date:order.date,address:order.address.trim(),method:order.method,
+    lines:OPTS.map((o,i)=>qtys[i]?{name:i<6?'Kuih Semang Gula':'Kuih Semang Nisan',
+      detail:i<6?`${o.n} (${o.p.map(x=>x[1]+' biji '+x[0]).join(' + ')})`:`${BIJI} biji sebekas`,qty:qtys[i],amt:qtys[i]*o.price}:null).filter(Boolean)};
+}
+function downloadReceipt(){
+  const r=lastReceipt; if(!r) return;
+  if(!window.jspdf){ toast('Resit tidak dapat dijana. Semak sambungan internet.',true); return; }
+  const doc=new window.jspdf.jsPDF({unit:'mm',format:'a5'});
+  const W=148,M=14,R=W-M; let y=20;
+  const ctr=(t,yy)=>doc.text(t,W/2,yy,{align:'center'});
+  doc.setTextColor(59,42,32); doc.setDrawColor(59,42,32);
+  doc.setFont('times','bold'); doc.setFontSize(22); ctr('Kuih Semang',y); y+=8;
+  doc.setFont('helvetica','normal'); doc.setFontSize(10);
+  ['Siti Zainun binti Shaikh Mahmud','292 Kampung Rhu Renggeh,','21600 Marang Terengganu.'].forEach(t=>{ ctr(t,y); y+=5; });
+  y+=2; doc.setLineWidth(.4); doc.line(M,y,R,y); y+=8;
+  const kv=(k,v)=>{ doc.setFont('helvetica','bold'); doc.setFontSize(9.5); doc.text(k,M,y);
+    doc.setFont('helvetica','normal'); const t=doc.splitTextToSize(v,R-M-30); doc.text(t,M+30,y); y+=t.length*4.8+1.5; };
+  kv('ID Tempahan',r.id); kv('Tarikh',fmtDate(r.date)); kv('Nama',r.name); kv('No. Tel',r.phone); kv('Kaedah',r.method); kv('Alamat',r.address);
+  y+=1; doc.setLineWidth(.2); doc.line(M,y,R,y); y+=6;
+  doc.setFont('helvetica','bold'); doc.setFontSize(9);
+  doc.text('Produk',M,y); doc.text('Bekas',R-30,y,{align:'right'}); doc.text('Jumlah',R,y,{align:'right'}); y+=3; doc.line(M,y,R,y); y+=6;
+  r.lines.forEach(l=>{
+    if(y>170){ doc.addPage(); y=20; }
+    doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.text(l.name,M,y);
+    doc.text(String(l.qty),R-30,y,{align:'right'}); doc.text('RM'+l.amt.toFixed(2),R,y,{align:'right'}); y+=4.5;
+    doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(110,96,86);
+    const t=doc.splitTextToSize(l.detail,68); doc.text(t,M,y); y+=t.length*4+3; doc.setTextColor(59,42,32);
+  });
+  doc.setLineWidth(.4); doc.line(M,y,R,y); y+=7;
+  doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.text('Jumlah',M,y); doc.text('RM'+r.total.toFixed(2),R,y,{align:'right'}); y+=12;
+  if(y+(r.method==='COD'?32:14)>200){ doc.addPage(); y=20; }
+  doc.setFontSize(10); doc.splitTextToSize('TERIMA KASIH KERANA MEMBELI KUIH SEMANG KAMI',W-2*M-10).forEach(t=>{ ctr(t,y); y+=5; });
+  if(r.method==='COD'){
+    y=Math.max(y+10,182); doc.setLineWidth(.2); doc.line(M,y-6,R,y-6);
+    doc.setFont('helvetica','normal'); doc.setFontSize(8.5);
+    doc.splitTextToSize('Harga penghantaran berdasarkan harga pasaran (mengikut berat jumlah).',W-2*M).forEach(t=>{ ctr(t,y); y+=4.4; });
+    const a='Sila hubungi ', b='Hj.lan', c=' untuk maklumat COD.';
+    const wa=doc.getTextWidth(a), wb=doc.getTextWidth(b), wc=doc.getTextWidth(c); let x=(W-(wa+wb+wc))/2;
+    doc.text(a,x,y); x+=wa;
+    doc.setTextColor(26,86,196); doc.textWithLink(b,x,y,{url:WA}); doc.setDrawColor(26,86,196); doc.setLineWidth(.15); doc.line(x,y+.8,x+wb,y+.8);
+    doc.setTextColor(59,42,32); doc.text(c,x+wb,y);
+  }
+  doc.save('Resit-'+r.id+'.pdf');
+}
+$('#dl').onclick=downloadReceipt;
+
+const ref0=newRef(); let orderRef=ref0;
+f.addEventListener('submit', async e=>{
+  e.preventDefault();
+  if($('#website').value) return;            // perangkap bot
+  if(!validate()){ toast('Sila lengkapkan maklumat yang ditanda.', true); return; }
+  if(API_URL.startsWith('PASTE')){ toast('API_URL belum ditetapkan dalam index.html.', true); return; }
+  const btn=$('#submit'); btn.disabled=true; btn.textContent='Menghantar...';
+  const order = { ref:orderRef, name:$('#name').value, phone:'+60'+digitsOnly($('#phone').value), date:$('#date').value,
+    combos:qtys.slice(0,6), nisan:qtys[6], method, address:$('#address').value, note:$('#note').value };
+  const d = await sendOrder(order);
+  btn.disabled=false; btn.textContent='Hantar tempahan';
+  if(d.ok){
+    $('#doneId').textContent = d.id;
+    $('#doneTotal').textContent = `Jumlah: RM${Number(d.total).toFixed(2)}`;
+    $('#formbox').style.display='none'; $('#done').classList.add('on');
+    $('#tempah').scrollIntoView({behavior:'smooth'});
+    lastReceipt=buildReceipt(order,d);
+    try{ downloadReceipt(); }catch(_){}
+    toast('Tempahan Berjaya');
+  } else if(d.unknown){
+    toast('Kami tidak dapat mengesahkan tempahan anda. Sila hubungi kami sebelum menghantar semula.', true);
+  } else {
+    toast(d.error||'Tempahan tidak dapat dihantar.', true);
+  }
+});
+$('#again').onclick=()=>{ f.reset(); qtys.fill(0); orderRef=newRef(); lastReceipt=null; setMethod('Self Pick Up'); $('#done').classList.remove('on'); $('#formbox').style.display=''; };
+</script>
+</body>
+</html>
