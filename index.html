@@ -216,6 +216,149 @@ footer :focus-visible{outline-color:var(--yellow)}
 }
 @media(max-width:560px){.opts{grid-template-columns:1fr}.row{grid-template-columns:1fr}.nav nav a:first-child{display:none}.cta .btn{flex:1}.track button{width:200px;height:200px}.card .body{padding:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{animation:none;overflow-x:auto}}
+
+/* ===== BORANG TEMPAH: gaya moden (CSS sahaja, fungsi tak diubah) ===== */
+:root{--soft:#F2F5EC;--soft-line:#E1E6D6}
+input,select,textarea{background:var(--soft);border:1.5px solid transparent;border-radius:12px;transition:background .15s,border-color .15s,box-shadow .15s}
+input:hover,select:hover,textarea:hover{border-color:var(--soft-line)}
+input:focus,select:focus,textarea:focus{background:#fff;border-color:var(--pandan);outline:0;box-shadow:0 0 0 4px rgba(37,80,58,.14)}
+.invalid{box-shadow:0 0 0 4px rgba(176,58,46,.12)}
+textarea[readonly]{background:var(--soft);color:var(--muted)}
+label,.lab{font-size:.9rem;margin-bottom:8px}
+.phone span{background:var(--soft);border:1.5px solid transparent;border-right:0;border-radius:12px 0 0 12px;color:var(--pandan)}
+.phone input{border-radius:0 12px 12px 0}
+
+/* kad pilihan produk */
+.grp h4{font-size:1.4rem;margin-bottom:2px}
+.opts{gap:14px;margin-bottom:26px}
+.opt{position:relative;background:#fff;border:1.5px solid var(--soft-line);border-radius:18px;padding:18px 18px 14px;gap:4px;box-shadow:0 1px 2px rgba(23,53,42,.04);transition:border-color .2s,box-shadow .2s,background .2s}
+.opt:hover{border-color:#C9D2BA}
+.opt.on{background:#F3F8EE;border-color:var(--pandan);box-shadow:0 0 0 1px var(--pandan),0 8px 20px -8px rgba(37,80,58,.35)}
+.opt.on::after{content:"\2713";position:absolute;top:14px;right:14px;width:24px;height:24px;border-radius:50%;background:var(--pandan);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.opt .dots2{gap:0;min-height:28px;margin-bottom:4px}
+.opt .dots2:empty{display:none}
+.opt .dots2 i{width:28px;height:28px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.opt .dots2 i+i{margin-left:-9px}
+.opt b{font-size:1.02rem;padding-right:30px}
+.opt .ft{margin-top:auto;padding-top:14px;border-top:1px solid var(--soft-line)}
+.opt .ft small{font-size:.8rem;line-height:1.35;max-width:11ch}
+
+/* butang tambah / kurang */
+.step{gap:2px;background:var(--soft);border-radius:999px;padding:4px}
+.step button{width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:var(--pandan);font-size:1.25rem;font-weight:600;line-height:1;box-shadow:0 1px 3px rgba(23,53,42,.18);transition:background .15s,color .15s,transform .1s}
+.step button:hover{background:var(--pandan-l);border:0}
+.step button[data-d="1"]{background:var(--pandan);color:#fff}
+.step button[data-d="1"]:hover{background:var(--pandan-d)}
+.step button:active{transform:scale(.9)}
+.qin{width:46px!important;min-height:38px;border:0;background:transparent;font-size:1.05rem;font-weight:700;padding:0;box-shadow:none}
+.qin:hover,.qin:focus{background:transparent;box-shadow:none;border:0}
+
+/* kaedah terima */
+.seg{background:var(--soft);border:0;border-radius:999px;padding:5px;gap:4px;overflow:visible}
+.segb{min-height:46px;border-radius:999px;background:transparent;color:var(--muted);transition:background .2s,color .2s,box-shadow .2s}
+.segb+.segb{border-left:0}
+.segb:hover{background:rgba(255,255,255,.7);color:var(--ink)}
+.segb.on,.segb.on:hover{background:var(--pandan);color:#fff;box-shadow:0 4px 12px -3px rgba(37,80,58,.5)}
+
+/* jumlah dan butang hantar */
+.inl{background:var(--pandan-l);border:0;border-radius:16px;padding:16px 22px;align-items:center}
+.inl span{font-weight:600}
+.inl b{font-size:1.9rem;color:var(--pandan)}
+#submit{width:100%;min-height:60px;font-size:1.08rem;border-radius:999px;box-shadow:0 10px 22px -10px rgba(37,80,58,.7);transition:background .2s,transform .1s,box-shadow .2s}
+#submit:hover{box-shadow:0 14px 26px -10px rgba(37,80,58,.8)}
+#submit:active{transform:scale(.985)}
+#submit:disabled{box-shadow:none}
+.btn:active{transform:scale(.98)}
+.formbox{padding:48px}
+@media(max-width:900px){.formbox{padding:26px 16px}}
+@media(max-width:560px){.opt .ft small{max-width:none}}
+
+/* ===== PUSINGAN 4: kemasan tambahan (CSS sahaja) ===== */
+/* header kaca */
+header{background:rgba(247,246,239,.82);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px)}
+
+/* galeri: gambar bulat lembut, zum halus bila hover */
+.gallery{padding:14px 0 0}
+.track{gap:10px}
+.track button{display:block;overflow:hidden;border-radius:16px;width:230px;height:230px}
+.track img{border-radius:0;transition:transform .5s ease}
+.track button:hover img{transform:scale(1.07)}
+
+/* harga dalam pil */
+.price{border-bottom:0;padding-bottom:0;align-items:center}
+.price b{background:var(--pandan);color:#fff;padding:2px 18px 4px;border-radius:999px;font-size:1.55rem}
+.card dl{padding-top:6px;border-top:1.5px dashed rgba(29,43,34,.28);padding-top:18px}
+.card{box-shadow:0 14px 30px -18px rgba(23,53,42,.45)}
+
+/* borang: bar jumlah melekat di bawah skrin ketika pilih bekas (telefon/tablet) */
+@media(max-width:900px){
+  .inl{position:sticky;bottom:12px;z-index:6;border:1px solid rgba(37,80,58,.18);box-shadow:0 12px 28px -8px rgba(23,53,42,.45)}
+}
+
+/* ringkasan: lebih kemas */
+.sum{box-shadow:0 22px 40px -22px rgba(23,53,42,.7)}
+.sum h3{font-size:1.4rem;margin-bottom:8px}
+.sum .l:last-of-type{border-bottom:0}
+
+/* resit dan skrin berjaya */
+.done{box-shadow:0 22px 44px -26px rgba(23,53,42,.5)}
+.rcv{border:0;border-radius:6px 6px 14px 14px;box-shadow:0 14px 30px -14px rgba(23,53,42,.4);background:linear-gradient(#fff,#fff) padding-box}
+.rcv .rh b{color:var(--pandan)}
+.done .id{background:var(--pandan-l);border-style:solid;border-width:0;border-radius:999px;padding:10px 26px}
+.toast{border-radius:999px;padding:14px 26px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+
+/* butang tempah di hero dan nav */
+.hero .btn{min-height:54px;padding:0 34px;box-shadow:0 12px 24px -12px rgba(0,0,0,.45)}
+.hero .btn.ghost{box-shadow:none}
+.nav nav a:last-child{transition:background .2s}
+
+@media(max-width:560px){.track button{width:190px;height:190px}}
+@media print{.rcv{box-shadow:none}}
+
+/* ===== PUSINGAN 5: WhatsApp terapung ===== */
+.wa{position:fixed;right:22px;bottom:22px;z-index:15;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 18px;border-radius:999px;background:var(--pandan-d);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 14px 28px -10px rgba(23,53,42,.7);transition:background .2s,transform .1s}
+.wa svg{color:var(--yellow);flex:none}
+.wa:hover{background:var(--pandan)}
+.wa:active{transform:scale(.97)}
+.wa:focus-visible{outline-color:var(--yellow)}
+@media(max-width:900px){.wa{display:none}}
+@media print{.wa{display:none}}
+
+/* ===== PUSINGAN 7: sentuhan akhir ===== */
+::selection{background:var(--pink);color:var(--ink)}
+
+/* hero: tekstur titik halus ala kain, pelekat, dan satu animasi semasa laman dibuka */
+.hero{background-image:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.8px),radial-gradient(ellipse 60% 70% at 78% 45%,#2F6048 0,var(--pandan) 70%);background-size:24px 24px,auto}
+.hero-pic{position:relative}
+.sticker{position:absolute;left:-34px;bottom:46px;width:124px;height:124px;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;text-align:center;font:400 .92rem/1.2 var(--serif);transform:rotate(-10deg);box-shadow:0 14px 26px -10px rgba(0,0,0,.5)}
+.sticker::before{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(29,43,34,.55);border-radius:50%}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:rotate(-10deg) scale(.4)}70%{opacity:1;transform:rotate(-10deg) scale(1.08)}100%{opacity:1;transform:rotate(-10deg) scale(1)}}
+.hero-pic{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.sticker{animation:pop .6s .8s cubic-bezier(.2,.7,.2,1) both}
+
+/* galeri: tepi kiri dan kanan pudar */
+.gallery{-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
+
+/* tepi bergelombang antara produk dan borang */
+#tempah{position:relative}
+#tempah::before{content:"";position:absolute;left:0;right:0;top:0;height:11px;background:radial-gradient(circle at 11px 0,var(--paper) 10.5px,transparent 11px) repeat-x;background-size:22px 11px}
+
+footer .wrap{row-gap:8px}
+
+@media(max-width:900px){
+  .hero-pic{max-width:420px;width:100%;margin-inline:auto}
+  .hero-pic .hero-img{margin-inline:0}
+  .sticker{left:-6px;bottom:26px;width:108px;height:108px;font-size:.82rem}
+}
+@media(prefers-reduced-motion:reduce){.hero-pic,.sticker{animation:none}}
+
+/* ===== PUSINGAN 8: bar harga melekat di telefon/tablet ===== */
+@media(max-width:900px){
+  .inl{position:sticky;bottom:10px;z-index:8;background:var(--pandan);color:#fff;border:0;padding:14px 22px;box-shadow:0 16px 32px -8px rgba(23,53,42,.7)}
+  .inl span{color:var(--on-dark);font-weight:600}
+  .inl b{color:var(--yellow);font-size:1.75rem}
+}
 </style>
 </head>
 <body>
@@ -235,7 +378,7 @@ footer :focus-visible{outline-color:var(--yellow)}
       <a class="btn ghost" href="#produk">Lihat Produk</a>
     </div>
   </div>
-  <div class="hero-img"><img src="hero.jpg" alt="Kuih Semang pelbagai warna dalam bekas" onerror="this.parentNode.innerHTML='<div class=ph>Letakkan gambar utama di images/hero.jpg</div>'"></div>
+  <div class="hero-pic"><div class="hero-img"><img src="hero.jpg" alt="Kuih Semang pelbagai warna dalam bekas" onerror="this.parentNode.innerHTML='<div class=ph>Letakkan gambar utama di images/hero.jpg</div>'"></div><div class="sticker" aria-hidden="true">Dibuat segar<br>mengikut<br>tempahan</div></div>
 </div></div>
 
 <section id="produk"><div class="wrap">
@@ -313,6 +456,7 @@ footer :focus-visible{outline-color:var(--yellow)}
 
 <footer><div class="wrap"><span>&copy; <span id="current-year">2026</span> Kuih Semang</span><span><a href="https://wa.me/601169387861" target="_blank" rel="noopener">Klik untuk sokongan teknikal sistem</a></span></div></footer>
 <div class="lb" id="lb" role="dialog" aria-label="Paparan gambar"><button class="x" aria-label="Tutup">&times;</button><button class="p" aria-label="Sebelumnya">&#8249;</button><img alt=""><button class="n" aria-label="Seterusnya">&#8250;</button></div>
+<a class="wa" href="https://wa.me/60139770011" target="_blank" rel="noopener" aria-label="Hubungi Hj.lan di WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20z"/></svg>Tanya Hj.lan</a>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
