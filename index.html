@@ -112,6 +112,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--green);border-co
 .segb.on{background:var(--green);color:#fff}
 #addrNote{margin-top:6px}#addrNote a{color:#1a56c4}
 textarea[readonly]{background:var(--beige);color:var(--brown)}
+.rcv{background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px 22px;margin:0 auto 22px;max-width:420px;text-align:left}
+.rcv .rh{text-align:center;border-bottom:2px solid var(--brown);padding-bottom:14px;margin-bottom:14px}
+.rcv .rh b{display:block;font:600 1.6rem 'Fraunces',serif}
+.rcv .rk{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;font-size:.9rem;margin-bottom:14px}
+.rcv .rk span:nth-child(odd){font-weight:600}
+.rcv .ri{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:.92rem}
+.rcv .ri small{display:block;color:var(--muted)}
+.rcv .rt{display:flex;justify-content:space-between;border-top:2px solid var(--brown);padding-top:10px;font:600 1.2rem 'Fraunces',serif}
+.rcv .rth{text-align:center;font-weight:600;margin-top:20px;font-size:.9rem}
+.rcv .rcod{text-align:center;color:var(--muted);font-size:.82rem;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.rcv .rcod a{color:#1a56c4}
+@media print{body *{visibility:hidden}#rcView,#rcView *{visibility:visible}#rcView{position:absolute;left:0;top:0;width:100%;max-width:none;border:0}}
 .grp{margin-bottom:6px}
 .grp h4{font:600 1.05rem 'Fraunces',serif;margin:0 0 4px}
 .grp p{color:var(--muted);font-size:.88rem;margin-bottom:12px}
@@ -174,14 +186,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="hero"><div class="wrap">
   <div>
     <h1>KUIH SEMANG</h1>
-    <p class="tag">Kuih tradisional, dibuat segar untuk meja anda.</p>
-    <p class="sub">Lembut, manis secukup rasa dan disediakan mengikut tempahan. Pilih warna kegemaran anda, kami uruskan selebihnya.</p>
+    <p class="tag">Kuih tradisional, dibuat segar untuk anda.</p>
+    <p class="sub">Lembut, manis secukup rasa dan disediakan segar mengikut tempahan. Pilih warna kegemaran anda, kami uruskan selebihnya.</p>
     <div class="cta">
       <a class="btn" href="#tempah">Tempah Sekarang</a>
       <a class="btn ghost" href="#produk">Lihat Produk</a>
     </div>
   </div>
-  <div class="hero-img"><img src="images/hero.jpg" alt="Kuih Semang pelbagai warna dalam bekas" onerror="this.parentNode.innerHTML='<div class=ph>Letakkan gambar utama di images/hero.jpg</div>'"></div>
+  <div class="hero-img"><img src="hero.jpg" alt="Kuih Semang pelbagai warna dalam bekas" onerror="this.parentNode.innerHTML='<div class=ph>Letakkan gambar utama di images/hero.jpg</div>'"></div>
 </div></div>
 
 <section id="produk" class="band"><div class="wrap">
@@ -196,7 +208,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <dt>Kuantiti</dt><dd>6 biji setiap bekas</dd>
           <dt>Warna</dt><dd class="dots"><span class="dot"><i style="background:#E9A3B4"></i>Merah jambu</span><span class="dot"><i style="background:#8FB07A"></i>Hijau</span><span class="dot"><i style="background:#E8CB5B"></i>Kuning</span></dd>
           <dt>Kombinasi</dt><dd>Satu warna (6 biji) atau campuran dua warna (3 + 3 biji). Boleh tempah banyak bekas dengan pilihan berlainan.</dd>
-          <dt>Ramuan</dt><dd>Tepung beras, santan, gula, pandan, garam dan pewarna makanan.</dd>
+          <dt>Ramuan</dt><dd>Tepung Gandum, gula dan pewarna makanan yang dibenarkan.</dd>
         </dl>
         <a class="btn" href="#tempah" data-pick="Kuih Semang Gula">Tempah produk ini</a>
       </div>
@@ -209,7 +221,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <dl>
           <dt>Kuantiti</dt><dd>6 biji setiap bekas</dd>
           <dt>Variasi</dt><dd>Satu pilihan sahaja</dd>
-          <dt>Ramuan</dt><dd>Tepung beras, santan, gula nisan, garam dan daun pandan.</dd>
+          <dt>Ramuan</dt><dd>Tepung Gandum, gula, Santan, Nisan dan pewarna makanan yang dibenarkan.</dd>
         </dl>
         <a class="btn" href="#tempah" data-pick="Kuih Semang Nisan">Tempah produk ini</a>
       </div>
@@ -218,7 +230,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></section>
 
 <section id="tempah"><div class="wrap">
-  <div class="head"><h2>Borang tempahan</h2><p>Isi maklumat di bawah. Kami akan menghubungi anda untuk pengesahan.</p></div>
+  <div class="head"><h2>Borang tempahan</h2><p>Isi maklumat di bawah.Hubungi kami untuk pengesahan dan maklumat lanjut.</p><p><a href="https://wa.me/60139770011" target="_blank" style="display: inline-block; margin-top: 20px;"><i class="fab fa-whatsapp"></i>Hubungi Hj.lan untuk malumat lanjut</a></p></div>
   <div class="formbox" id="formbox">
     <form id="f" novalidate autocomplete="on">
       <div class="row">
@@ -248,28 +260,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
   <div class="done" id="done">
     <h3>Tempahan diterima</h3>
-    <p>Terima kasih. Resit akan dimuat turun. Jika tidak, tekan butang di bawah.</p>
+    <p>Terima kasih. Ini resit anda. Ia turut dimuat turun sebagai PDF; jika tidak, tekan butang di bawah.</p>
     <div class="id" id="doneId"></div>
+    <div class="rcv" id="rcView"></div>
     <p id="doneTotal" style="margin-bottom:22px"></p>
     <div class="cta" style="justify-content:center;margin-top:0"><button class="btn" id="dl" type="button">Muat turun resit</button><button class="btn ghost" id="again" type="button">Buat tempahan lain</button></div>
   </div>
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>Kuih Semang</span><span>Dibuat segar mengikut tempahan</span></div></footer>
+<footer><div class="wrap"><span>&copy; <span id="current-year"></span>Kuih Semang</span><span><a href="https://wa.me/6011169387861" target="_blank" style="display: inline-block; margin-top: 20px;"><i class="fab fa-whatsapp"></i> 'click' untuk sokongan teknikal sistem</a></span></div></footer>
+
 
 <div class="lb" id="lb" role="dialog" aria-label="Paparan gambar"><button class="x" aria-label="Tutup">&times;</button><button class="p" aria-label="Sebelumnya">&#8249;</button><img alt=""><button class="n" aria-label="Seterusnya">&#8250;</button></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 /* ===== TETAPAN: ubah di sini ===== */
-const API_URL = 'https://script.google.com/macros/s/AKfycbwxno6MA8py2rNnD0Vx6k0-vZOE8S88Rvgia4VARufdmTPIrK-J6vsUqLbq7E0c_Z-c/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwvjWaRXWmMtr2par6-J5AL6a6hycUbl5yQ1O7CWOzZz4QYjJUWlclMj1kBe2h-62G0/exec';
 const IMAGES = {
   // Tambah seberapa banyak gambar yang anda mahu. Letak fail dalam folder images/
-  'Kuih Semang Gula': ['images/biasa-1.jpg','images/biasa-2.jpg','images/biasa-3.jpg','images/biasa-4.jpg'],
-  'Kuih Semang Nisan': ['images/nisan-1.jpg','images/nisan-2.jpg','images/nisan-3.jpg','images/nisan-4.jpg']
+  'Kuih Semang Gula': ['merah.jpg','merah hijau.jpg'],
+  'Kuih Semang Nisan': ['nisan.jpg']
 };
-/* ================================== */
+/* ================================== contoh= 'Kuih Semang Gula': ['merah.jpg','merah hijau.jpg','images/biasa-3.jpg','images/biasa-4.jpg'],*/
 const $ = s => document.querySelector(s);
 const COLORS = [['Merah jambu','#E9A3B4'],['Hijau','#8FB07A'],['Kuning','#E8CB5B']];
 let lbList = [], lbIdx = 0;
@@ -416,9 +430,18 @@ function buildReceipt(order,d){
     lines:OPTS.map((o,i)=>qtys[i]?{name:i<6?'Kuih Semang Gula':'Kuih Semang Nisan',
       detail:i<6?`${o.n} (${o.p.map(x=>x[1]+' biji '+x[0]).join(' + ')})`:`${BIJI} biji sebekas`,qty:qtys[i],amt:qtys[i]*o.price}:null).filter(Boolean)};
 }
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showReceipt(r){
+  $('#rcView').innerHTML=`<div class="rh"><b>Kuih Semang</b>Siti Zainun binti Shaikh Mahmud<br>292 Kampung Rhu Renggeh,<br>21600 Marang Terengganu.</div>
+  <div class="rk"><span>ID Tempahan</span><span>${esc(r.id)}</span><span>Tarikh</span><span>${fmtDate(r.date)}</span><span>Nama</span><span>${esc(r.name)}</span><span>No. Tel</span><span>${esc(r.phone)}</span><span>Kaedah</span><span>${esc(r.method)}</span><span>Alamat</span><span>${esc(r.address)}</span></div>
+  ${r.lines.map(l=>`<div class="ri"><div><b>${l.name}</b><small>${esc(l.detail)}</small></div><div style="text-align:right;white-space:nowrap">${l.qty} bekas<br><b>RM${l.amt.toFixed(2)}</b></div></div>`).join('')}
+  <div class="rt"><span>Jumlah</span><span>RM${r.total.toFixed(2)}</span></div>
+  <div class="rth">TERIMA KASIH KERANA MEMBELI KUIH SEMANG KAMI</div>
+  ${r.method==='COD'?`<div class="rcod">Harga penghantaran berdasarkan harga pasaran (mengikut berat jumlah). Sila hubungi <a href="${WA}" target="_blank" rel="noopener">Hj.lan</a> untuk maklumat COD.</div>`:''}`;
+}
 function downloadReceipt(){
   const r=lastReceipt; if(!r) return;
-  if(!window.jspdf){ toast('Resit tidak dapat dijana. Semak sambungan internet.',true); return; }
+  if(!window.jspdf){ window.print(); return; }   // pilihan cadangan: cetak paparan resit (boleh Save as PDF)
   const doc=new window.jspdf.jsPDF({unit:'mm',format:'a5'});
   const W=148,M=14,R=W-M; let y=20;
   const ctr=(t,yy)=>doc.text(t,W/2,yy,{align:'center'});
@@ -474,16 +497,16 @@ f.addEventListener('submit', async e=>{
     $('#doneTotal').textContent = `Jumlah: RM${Number(d.total).toFixed(2)}`;
     $('#formbox').style.display='none'; $('#done').classList.add('on');
     $('#tempah').scrollIntoView({behavior:'smooth'});
-    lastReceipt=buildReceipt(order,d);
+    lastReceipt=buildReceipt(order,d); showReceipt(lastReceipt);
     try{ downloadReceipt(); }catch(_){}
     toast('Tempahan Berjaya');
   } else if(d.unknown){
     toast('Kami tidak dapat mengesahkan tempahan anda. Sila hubungi kami sebelum menghantar semula.', true);
   } else {
-    toast(d.error||'Tempahan tidak dapat dihantar.', true);
+    toast((d.error||'Tempahan tidak dapat dihantar.')+(d.detail?' ('+d.detail+')':''), true);
   }
 });
-$('#again').onclick=()=>{ f.reset(); qtys.fill(0); orderRef=newRef(); lastReceipt=null; setMethod('Self Pick Up'); $('#done').classList.remove('on'); $('#formbox').style.display=''; };
+$('#again').onclick=()=>{ f.reset(); qtys.fill(0); orderRef=newRef(); lastReceipt=null; $('#rcView').innerHTML=''; setMethod('Self Pick Up'); $('#done').classList.remove('on'); $('#formbox').style.display=''; };
 </script>
 </body>
 </html>
